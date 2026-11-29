@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ARCADE GAMES</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090d18;color:#f4f6ff;font-family:Arial,sans-serif;min-height:100vh}button,select{font:inherit}button{border:0;border-radius:12px;padding:12px 16px;background:#6c5ce7;color:white;font-weight:bold;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.97)}.screen{display:none;min-height:100vh;padding:22px 15px 40px}.screen.active{display:block}#home{max-width:850px;margin:auto}h1{text-align:center;font-size:34px;margin:30px 0 8px;color:#fff}h2{text-align:center;margin:12px 0 20px}.sub{text-align:center;color:#9da8c7;margin-bottom:28px}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}.game-card{background:#151d31;border:1px solid #273451;border-radius:17px;padding:20px 12px;text-align:center;min-height:132px;display:flex;flex-direction:column;justify-content:center;gap:8px;cursor:pointer}.game-card:active{background:#202b46}.game-card .emoji{font-size:34px}.game-card strong{font-size:17px}.game-card small{color:#aab5d0}.top{max-width:650px;margin:0 auto 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}.top h2{margin:0;flex:1}.back{background:#273451}.panel{max-width:650px;margin:auto;background:#121a2c;border:1px solid #273451;border-radius:18px;padding:16px;text-align:center}.stats{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin:12px 0;color:#cbd4ed}.stats b{color:#fff}.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}.hint{color:#aab5d0;font-size:13px;line-height:1.5;margin:12px auto;max-width:520px}canvas{display:block;max-width:100%;margin:12px auto;background:#080d19;border-radius:12px;touch-action:none;border:1px solid #293653}select{background:#202b46;color:white;border:1px solid #405071;border-radius:10px;padding:9px}.board{display:grid;gap:5px;justify-content:center;margin:16px auto}.mine-cell{width:min(9vw,39px);height:min(9vw,39px);padding:0;border-radius:6px;background:#354563;color:white;font-weight:bold}.mine-cell.open{background:#dce4f4;color:#182238}.ttt-board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:310px;margin:20px auto}.ttt-cell{aspect-ratio:1;background:#25334f;font-size:42px;padding:0}.ttt-cell.win{background:#27845f}.flippers{display:flex;justify-content:space-between;max-width:360px;margin:auto;gap:35px}.flippers button{width:45%;background:#d3547b;user-select:none}.primary{background:#16a085}#credit{position:fixed;bottom:5px;right:9px;color:#61708e;font-size:10px;pointer-events:none}#confettiArea{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}.confetti{position:absolute;width:8px;height:12px;animation:fall 1.8s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}.popup{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:20px}.popup.show{display:flex}.popup-card{background:#17223a;border:1px solid #46577b;border-radius:18px;padding:25px;text-align:center;max-width:330px;width:100%}.popup-card h2{margin-top:0}.popup-card p{color:#c5cee3}.genius-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:300px;margin:20px auto}.genius-pad{aspect-ratio:1;border-radius:18px;opacity:.78;transition:filter .12s,transform .12s}.genius-pad.lit{filter:brightness(1.8);transform:scale(.96);box-shadow:0 0 25px #fff8}.g-red{background:#e74c3c}.g-blue{background:#3498db}.g-green{background:#2ecc71}.g-yellow{background:#f1c40f}.merge-board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(92vw,360px);margin:18px auto;padding:8px;background:#26334a;border-radius:12px;touch-action:none}.merge-cell{aspect-ratio:1;border-radius:8px;background:#394761;display:flex;align-items:center;justify-content:center;font-size:clamp(17px,5vw,27px);font-weight:800;color:#263044}.merge-cell[data-v='2']{background:#eee4da}.merge-cell[data-v='4']{background:#ede0c8}.merge-cell[data-v='8']{background:#f2b179;color:#fff}.merge-cell[data-v='16']{background:#f59563;color:#fff}.merge-cell[data-v='32']{background:#f67c5f;color:#fff}.merge-cell[data-v='64']{background:#f65e3b;color:#fff}.merge-cell[data-v='128'],.merge-cell[data-v='256'],.merge-cell[data-v='512']{background:#edcf72;color:#fff;font-size:clamp(15px,4vw,23px)}
+
+/* NOVOS JOGOS - VISUAL PRETO E BRANCO */
+.mono-panel{background:#101010;border:1px solid #555;color:#f5f5f5}
+.mono-panel .hint{color:#c5c5c5}
+.mono-panel button{background:#eeeeee;color:#111;border:1px solid #fff}
+.mono-panel button.back{background:#333;color:#fff;border-color:#777}
+.mono-panel select{background:#222;color:#fff;border:1px solid #888}
+.mono-canvas{background:#050505;border:2px solid #777;touch-action:none}
+.mono-controls button{min-width:74px;background:#d9d9d9;color:#111}
+.mono-game-title{color:#fff}
+
+</style>
+</head>
+<body>
+<div id="credit">© Criado por Luan Kenay</div><div id="confettiArea"></div>
+<section id="home" class="screen active">
+<h1>🎮 ARCADE GAMES</h1><p class="sub">Escolha um jogo e divirta-se!</p>
+<div class="games">
+<div class="game-card" onclick="openGame('snake')"><span class="emoji">🐍</span><strong>Snake</strong><small>Coma e cresça</small></div>
+<div class="game-card" onclick="openGame('pong')"><span class="emoji">🏓</span><strong>Pong</strong><small>Rebata a bola</small></div>
+<div class="game-card" onclick="openGame('mine')"><span class="emoji">💣</span><strong>Campo Minado</strong><small>Encontre as casas seguras</small></div>
+<div class="game-card" onclick="openGame('ttt')"><span class="emoji">❌⭕</span><strong>Jogo da Velha</strong><small>Contra o computador</small></div>
+<div class="game-card" onclick="openGame('pinball')"><span class="emoji">🎱</span><strong>Pinball</strong><small>Mantenha a bolinha viva</small></div>
+<div class="game-card" onclick="openGame('tower')"><span class="emoji">🏗️</span><strong>Tower Builder</strong><small>Construa a torre mais alta</small></div>
+<div class="game-card" onclick="openGame('genius')"><span class="emoji">🧠</span><strong>26. Genius</strong><small>Memorize as sequências de cores</small></div>
+<div class="game-card" onclick="openGame('merge')"><span class="emoji">🔢</span><strong>27. Number Merge</strong><small>Combine números iguais</small></div>
+
+<div class="game-card" onclick="openGame('flappy')"><span class="emoji">🐤</span><strong>9. Flappy Bird</strong><small>Desvie dos obstáculos</small></div>
+<div class="game-card" onclick="openGame('shooter')"><span class="emoji">🚀</span><strong>10. Space Shooter</strong><small>Destrua os inimigos</small></div>
+</div></section>
+
+<section id="snake" class="screen"><div class="top"><button class="back" onclick="goHome()">← Voltar</button><h2>🐍 Snake</h2><span></span></div><div class="panel"><div class="stats">Pontos: <b id="snakeScore">0</b></div><canvas id="snakeCanvas" width="320" height="320"></canvas><div class="controls"><button onclick="startSnake()">Reiniciar</button></div><div class="controls"><button onclick="snakeDir(0,-1)">↑</button></div><div class="controls"><button onclick="snakeDir(-1,0)">←</button><button onclick="snakeDir(0,1)">↓</button><button onclick="snakeDir(1,0)">→</button></div><p class="hint">Use as setas ou os botões. Coma as frutas e não bata nas paredes nem em você mesmo.</p></div></section>
+
+<section id="pong" class="screen"><div class="top"><button class="back" onclick="goHome()">← Voltar</button><h2>🏓 Pong</h2><span></span></div><div class="panel"><div class="stats">Você: <b id="pongPlayer">0</b> | CPU: <b id="pongCpu">0</b></div><canvas id="pongCanvas" width="340" height="440"></canvas><div class="controls"><button onclick="startPong()">Reiniciar</button><button onclick="pongMove(-1)">↑</button><button onclick="pongMove(1)">↓</button></div><p class="hint">Mova sua raquete com os botões ou arrastando o dedo na tela.</p></div></section>
+
+<section id="mine" class="screen"><div class="top"><button class="back" onclick="goHome()">← Voltar</button><h2>💣 Campo Minado</h2><span></span></div><div class="panel"><div class="controls">Dificuldade: <select id="mineDifficulty" onchange="changeMineDifficulty()"><option value="10">Fácil</option><option value="15">Intermediário</option><option value="20">Difícil</option></select></div><div class="stats">Minas restantes: <b id="mineLeft">10</b> | Tempo: <b id="mineTime">0</b>s</div><div class="controls"><button id="mineOpenBtn" class="primary" onclick="setMineMode('open')">Abrir</button><button id="mineFlagBtn" onclick="setMineMode('flag')">🚩 Bandeira</button><button onclick="startMine()">Reiniciar</button></div><div id="mineBoard" class="board"></div><p class="hint">Toque para abrir uma casa. Use bandeira para marcar onde acredita que há uma mina. O primeiro toque é sempre seguro.</p></div></section>
+
+<section id="ttt" class="screen"><div class="top"><button class="back" onclick="goHome()">← Voltar</button><h2>❌⭕ Jogo da Velha</h2><span></span></div><div class="panel"><div class="controls">Dificuldade: <select id="tttDifficulty"><option value="easy">Fácil</option><option value="medium">Intermediário</option><option value="hard">Difícil</option></select></div><div class="stats">Vitórias: <b id="tttWins">0</b> | Empates: <b id="tttDraws">0</b> | Derrotas: <b id="tttLosses">0</b></div><h3 id="tttStatus">Sua vez! Você é X.</h3><div id="tttBoard" class="ttt-board"></div><button onclick="startTTT()">Nova partida</button></div></section>
+
+<section id="pinball" class="screen"><div class="top"><button class="back" onclick="goHome()">← Voltar</button><h2>🎱 Pinball</h2><span></span></div><div class="panel"><div class="stats">Pontos: <b id="pinScore">0</b> | Recorde: <b id="pinBest">0</b> | Vidas: <b id="pinLives">3</b></div><canvas id="pinCanvas" width="360" height="600"></canvas><div class="controls"><button onclick="launchPin()">Lançar bolinha</button><button onclick="startPin()">Reiniciar</button></div><div class="flippers"><button id="leftFlip">◀ FLIPPER</button><button id="rightFlip">FLIPPER ▶</button></div><p class="hint">Lance a bolinha e segure os botões dos flippers para rebater. Também pode usar as setas do teclado e espaço.</p></div></section>
+
+<section id="tower" class="screen"><div class="top"><button class="back" onclick="goHome()">← Voltar</button><h2>🏗️ Tower Builder</h2><span></span></div><div class="panel"><div class="stats">Andares: <b id="towerScore">0</b> | Recorde: <b id="towerBest">0</b></div><canvas id="towerCanvas" width="360" height="520"></canvas><div class="controls"><button class="primary" onclick="dropTowerBlock()">SOLTAR BLOCO</button><button onclick="startTower()">Reiniciar</button></div><p class="hint">Toque no jogo ou no botão para soltar o bloco. Tente alinhar perfeitamente para construir a torre mais alta!</p></div></section>
+
+
+<section id="genius" class="screen"><div class="top"><button class="back" onclick="goHome()">← Voltar</button><h2>🧠 Genius</h2><span></span></div><div class="panel"><div class="stats">Nível: <b id="geniusLevel">0</b> | Recorde: <b id="geniusBest">0</b></div><h3 id="geniusStatus">Toque em começar!</h3><div class="genius-grid"><button class="genius-pad g-green" data-pad="0" aria-label="Verde" onclick="geniusInput(0)"></button><button class="genius-pad g-red" data-pad="1" aria-label="Vermelho" onclick="geniusInput(1)"></button><button class="genius-pad g-yellow" data-pad="2" aria-label="Amarelo" onclick="geniusInput(2)"></button><button class="genius-pad g-blue" data-pad="3" aria-label="Azul" onclick="geniusInput(3)"></button></div><button class="primary" onclick="startGenius()">Começar / Reiniciar</button><p class="hint">Observe a sequência de luzes e repita na mesma ordem. A cada rodada, uma cor nova é adicionada!</p></div></section>
+<section id="merge" class="screen"><div class="top"><button class="back" onclick="goHome()">← Voltar</button><h2>🔢 Number Merge</h2><span></span></div><div class="panel"><div class="stats">Pontos: <b id="mergeScore">0</b> | Recorde: <b id="mergeBest">0</b></div><div id="mergeBoard" class="merge-board"></div><div class="controls"><button onclick="startMerge()">Novo jogo</button><button class="back" onclick="undoMerge()">Desfazer</button></div><p class="hint">Deslize para cima, baixo, esquerda ou direita (ou use as setas). Junte números iguais para formar números maiores. O objetivo é chegar ao 2048!</p></div></section>
+
+
+<section id="flappy" class="screen">
+  <div class="top"><button class="back" onclick="goHome()">← Voltar</button><h2 class="mono-game-title">🐤 Flappy Bird</h2><span></span></div>
+  <div class="panel mono-panel">
+    <div class="controls">Dificuldade: <select id="flappyDifficulty" onchange="startFlappy()"><option value="easy">Fácil</option><option value="medium" selected>Intermediário</option><option value="hard">Difícil</option></select></div>
+    <div class="stats">Pontos: <b id="flappyScore">0</b> | Recorde: <b id="flappyBest">0</b></div>
+    <canvas id="flappyCanvas" class="mono-canvas" width="340" height="460"></canvas>
+    <div class="controls mono-controls"><button class="primary" onclick="flappyJump()">⬆ PULAR</button><button onclick="startFlappy()">Reiniciar</button></div>
+    <p class="hint">Toque na tela ou no botão para voar. Passe pelos espaços entre os canos sem bater!</p>
+  </div>
+</section>
+
+<section id="shooter" class="screen">
+  <div class="top"><button class="back" onclick="goHome()">← Voltar</button><h2 class="mono-game-title">🚀 Space Shooter</h2><span></span></div>
+  <div class="panel mono-panel">
+    <div class="controls">Dificuldade: <select id="shooterDifficulty" onchange="startShooter()"><option value="easy">Fácil</option><option value="medium" selected>Intermediário</option><option value="hard">Difícil</option></select></div>
+    <div class="stats">Pontos: <b id="shooterScore">0</b> | Recorde: <b id="shooterBest">0</b> | Vidas: <b id="shooterLives">3</b></div>
+    <canvas id="shooterCanvas" class="mono-canvas" width="340" height="500"></canvas>
+    <div class="controls mono-controls"><button id="shooterLeft">◀</button><button onclick="shooterShoot()">ATIRAR</button><button id="shooterRight">▶</button><button onclick="startShooter()">Reiniciar</button></div>
+    <p class="hint">Mova a nave com os botões ou arrastando o dedo na tela. Os disparos são automáticos: destrua os inimigos e não deixe que atinjam você!</p>
+  </div>
+</section>
+
+<div id="generalPopup" class="popup"><div class="popup-card"><h2 id="popupTitle">Fim de jogo!</h2><p id="popupMsg"></p><div class="controls"><button onclick="closeGeneralPopup()">Fechar</button><button class="primary" onclick="restartCurrent()">Jogar novamente</button></div></div></div>
+
+<script>
+"use strict";
+let currentGame="home",snakeTimer=null,pongFrame=null,mineTimer=null,pinFrame=null,towerFrame=null,tttTimeout=null,geniusTimeout=null,flappyFrame=null,shooterFrame=null;
+function stopAll(){clearInterval(snakeTimer);snakeTimer=null;cancelAnimationFrame(pongFrame);pongFrame=null;clearInterval(mineTimer);mineTimer=null;cancelAnimationFrame(pinFrame);pinFrame=null;cancelAnimationFrame(towerFrame);towerFrame=null;cancelAnimationFrame(flappyFrame);flappyFrame=null;cancelAnimationFrame(shooterFrame);shooterFrame=null;clearTimeout(tttTimeout);tttTimeout=null;clearTimeout(geniusTimeout);geniusTimeout=null;}
+function openGame(id){stopAll();closeGeneralPopup();document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");currentGame=id;if(id==="snake")startSnake();if(id==="pong")startPong();if(id==="mine")startMine();if(id==="ttt")startTTT();if(id==="pinball")startPin();if(id==="tower")startTower();if(id==="genius")resetGeniusView();if(id==="merge")startMerge();if(id==="flappy")startFlappy();if(id==="shooter")startShooter();}
+function goHome(){stopAll();closeGeneralPopup();document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));document.getElementById("home").classList.add("active");currentGame="home";}
+function showGeneralPopup(t,m){document.getElementById("popupTitle").textContent=t;document.getElementById("popupMsg").textContent=m;document.getElementById("generalPopup").classList.add("show");}
+function closeGeneralPopup(){document.getElementById("generalPopup").classList.remove("show");}
+function restartCurrent(){closeGeneralPopup();if(currentGame==="snake")startSnake();if(currentGame==="pong")startPong();if(currentGame==="mine")startMine();if(currentGame==="ttt")startTTT();if(currentGame==="pinball")startPin();if(currentGame==="tower")startTower();if(currentGame==="genius")startGenius();if(currentGame==="merge")startMerge();if(currentGame==="flappy")startFlappy();if(currentGame==="shooter")startShooter();}
+function celebrate(){const area=document.getElementById("confettiArea");for(let i=0;i<65;i++){let e=document.createElement("i");e.className="confetti";e.style.left=Math.random()*100+"%";e.style.top="-15px";e.style.background=["#ffca3a","#ff595e","#8ac926","#1982c4","#b a5cf6".replace(" ","")][i%5];area.appendChild(e);setTimeout(()=>e.remove(),1900);}}
+/* SNAKE */
+const sc=document.getElementById("snakeCanvas"),sx=sc.getContext("2d");let snake=[],sdir={x:1,y:0},snext={x:1,y:0},food={x:5,y:5},sScore=0;
+function startSnake(){clearInterval(snakeTimer);snake=[{x:8,y:8},{x:7,y:8},{x:6,y:8}];sdir={x:1,y:0};snext={x:1,y:0};sScore=0;document.getElementById("snakeScore").textContent=0;newFood();drawSnake();snakeTimer=setInterval(stepSnake,125);}
+function newFood(){food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};if(snake.some(p=>p.x===food.x&&p.y===food.y))newFood();}
+function snakeDir(x,y){if(x!==-sdir.x||y!==-sdir.y)snext={x,y};}
+function stepSnake(){sdir=snext;let h={x:snake[0].x+sdir.x,y:snake[0].y+sdir.y};if(h.x<0||h.x>=20||h.y<0||h.y>=20||snake.some(p=>p.x===h.x&&p.y===h.y)){clearInterval(snakeTimer);snakeTimer=null;showGeneralPopup("Fim de jogo!","Você fez "+sScore+" pontos.");return;}snake.unshift(h);if(h.x===food.x&&h.y===food.y){sScore+=10;document.getElementById("snakeScore").textContent=sScore;newFood();}else snake.pop();drawSnake();}
+function drawSnake(){sx.fillStyle="#080d19";sx.fillRect(0,0,320,320);sx.fillStyle="#ff595e";sx.fillRect(food.x*16+2,food.y*16+2,12,12);snake.forEach((p,i)=>{sx.fillStyle=i?"#27ae83":"#65e6a5";sx.fillRect(p.x*16+1,p.y*16+1,14,14);});}
+sc.addEventListener("touchstart",e=>{let t=e.changedTouches[0],r=sc.getBoundingClientRect(),x=(t.clientX-r.left)/r.width-.5,y=(t.clientY-r.top)/r.height-.5;if(Math.abs(x)>Math.abs(y))snakeDir(x>0?1:-1,0);else snakeDir(0,y>0?1:-1);},{passive:true});
+document.addEventListener("keydown",e=>{if(currentGame!=="snake")return;if(e.key==="ArrowUp")snakeDir(0,-1);if(e.key==="ArrowDown")snakeDir(0,1);if(e.key==="ArrowLeft")snakeDir(-1,0);if(e.key==="ArrowRight")snakeDir(1,0);});
+
+/* PONG */
+const pc=document.getElementById("pongCanvas"),px=pc.getContext("2d");let pp=0,cp=0,py=190,cy=190,pball={x:170,y:220,vx:3,vy:2};
+function startPong(){cancelAnimationFrame(pongFrame);pp=0;cp=0;py=190;cy=190;resetPongBall();drawPong();document.getElementById("pongPlayer").textContent=pp;document.getElementById("pongCpu").textContent=cp;pongLoop();}
+function resetPongBall(){pball={x:170,y:220,vx:(Math.random()>.5?3:-3),vy:Math.random()*3-1.5};}
+function pongMove(d){py=Math.max(0,Math.min(370,py+d*28));}
+function drawPong(){px.fillStyle="#080d19";px.fillRect(0,0,340,440);px.strokeStyle="#53617e";px.setLineDash([8,8]);px.beginPath();px.moveTo(170,0);px.lineTo(170,440);px.stroke();px.setLineDash([]);px.fillStyle="#8b7cff";px.fillRect(12,py,9,70);px.fillStyle="#ffca3a";px.fillRect(319,cy,9,70);px.beginPath();px.arc(pball.x,pball.y,8,0,Math.PI*2);px.fillStyle="#fff";px.fill();}
+function pongLoop(){if(currentGame!=="pong")return;pball.x+=pball.vx;pball.y+=pball.vy;if(pball.y<8||pball.y>432)pball.vy*=-1;if(pball.vx<0&&pball.x<25&&pball.y>py-5&&pball.y<py+75){pball.vx=Math.abs(pball.vx)*1.04;pball.vy+=(pball.y-(py+35))*.06;}if(pball.vx>0&&pball.x>315&&pball.y>cy-5&&pball.y<cy+75){pball.vx=-Math.abs(pball.vx)*1.04;pball.vy+=(pball.y-(cy+35))*.06;}cy+=((pball.y-35)-cy)*.065;cy=Math.max(0,Math.min(370,cy));if(pball.x<0){cp++;document.getElementById("pongCpu").textContent=cp;resetPongBall();}if(pball.x>340){pp++;document.getElementById("pongPlayer").textContent=pp;resetPongBall();}drawPong();pongFrame=requestAnimationFrame(pongLoop);}
+let pongDrag=false;pc.addEventListener("pointerdown",e=>{pongDrag=true;movePongPointer(e)});pc.addEventListener("pointermove",e=>{if(pongDrag)movePongPointer(e)});window.addEventListener("pointerup",()=>pongDrag=false);function movePongPointer(e){let r=pc.getBoundingClientRect();py=Math.max(0,Math.min(370,(e.clientY-r.top)/r.height*440-35));}
+
+/* CAMPO MINADO */
+const MS=8;let mineCount=10,mineCells=[],mineMode="open",mineEnded=false,mineSeconds=0,mineFlags=0,mineRevealed=0,mineFirst=true;
+function changeMineDifficulty(){mineCount=+document.getElementById("mineDifficulty").value;startMine();}
+function startMine(){clearInterval(mineTimer);mineCells=Array.from({length:64},()=>({m:false,n:0,open:false,flag:false}));mineMode="open";mineEnded=false;mineFirst=true;mineSeconds=0;mineFlags=0;mineRevealed=0;document.getElementById("mineTime").textContent=0;document.getElementById("mineLeft").textContent=mineCount;setMineMode("open");renderMine();}
+function setMineMode(m){mineMode=m;document.getElementById("mineOpenBtn").style.opacity=m==="open"?1:.55;document.getElementById("mineFlagBtn").style.opacity=m==="flag"?1:.55;}
+function renderMine(){let b=document.getElementById("mineBoard");b.innerHTML="";b.style.gridTemplateColumns="repeat(8, min(9vw,39px))";mineCells.forEach((c,i)=>{let x=document.createElement("button");x.className="mine-cell"+(c.open?" open":"");x.textContent=c.open?(c.m?"💣":c.n||""):(c.flag?"🚩":"");if(c.open&&c.n)x.style.color=["","#2476c9","#23965c","#d34a4a","#7046aa","#a45c2a"][Math.min(c.n,5)];x.onclick=()=>mineClick(i);b.appendChild(x);});}
+function placeMines(safe){let pool=Array.from({length:64},(_,i)=>i).filter(i=>i!==safe);for(let i=pool.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}pool.slice(0,mineCount).forEach(i=>mineCells[i].m=true);mineCells.forEach((c,i)=>{if(!c.m)c.n=neighbors(i).filter(j=>mineCells[j].m).length;});}
+function neighbors(i){let x=i%8,y=Math.floor(i/8),a=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let xx=x+dx,yy=y+dy;if((dx||dy)&&xx>=0&&xx<8&&yy>=0&&yy<8)a.push(yy*8+xx);}return a;}
+function mineClick(i){if(mineEnded)return;let c=mineCells[i];if(mineMode==="flag"){if(c.open)return;c.flag=!c.flag;mineFlags+=c.flag?1:-1;document.getElementById("mineLeft").textContent=mineCount-mineFlags;renderMine();return;}if(c.open||c.flag)return;if(mineFirst){mineFirst=false;placeMines(i);mineTimer=setInterval(()=>{mineSeconds++;document.getElementById("mineTime").textContent=mineSeconds;},1000);}if(c.m){c.open=true;mineEnded=true;clearInterval(mineTimer);mineCells.forEach(v=>{if(v.m)v.open=true;});renderMine();showGeneralPopup("💥 Você perdeu!","Tente novamente. Tempo: "+mineSeconds+" segundos.");return;}revealMine(i);renderMine();if(mineRevealed===64-mineCount){mineEnded=true;clearInterval(mineTimer);showGeneralPopup("🏆 Você venceu!","Você encontrou todas as casas seguras em "+mineSeconds+" segundos!");celebrate();}}
+function revealMine(i){let c=mineCells[i];if(c.open||c.flag||c.m)return;c.open=true;mineRevealed++;if(c.n===0)neighbors(i).forEach(revealMine);}
+
+/* JOGO DA VELHA */
+let ttt=[],tttDone=false,tttWins=0,tttDraws=0,tttLosses=0;
+function startTTT(){ttt=Array(9).fill("");tttDone=false;document.getElementById("tttStatus").textContent="Sua vez! Você é X.";renderTTT();}
+function renderTTT(){let b=document.getElementById("tttBoard");b.innerHTML="";ttt.forEach((v,i)=>{let x=document.createElement("button");x.className="ttt-cell";x.textContent=v;x.onclick=()=>tttPlay(i);b.appendChild(x);});document.getElementById("tttWins").textContent=tttWins;document.getElementById("tttDraws").textContent=tttDraws;document.getElementById("tttLosses").textContent=tttLosses;}
+function tttWinner(a){for(let [x,y,z] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(a[x]&&a[x]===a[y]&&a[y]===a[z])return a[x];return a.every(Boolean)?"draw":"";}
+function tttPlay(i){if(tttDone||ttt[i])return;ttt[i]="X";let w=tttWinner(ttt);if(w){finishTTT(w);return;}document.getElementById("tttStatus").textContent="Computador pensando...";renderTTT();tttTimeout=setTimeout(()=>{let j=cpuMove();if(j>=0)ttt[j]="O";w=tttWinner(ttt);if(w)finishTTT(w);else{document.getElementById("tttStatus").textContent="Sua vez! Você é X.";renderTTT();}},380);renderTTT();}
+function cpuMove(){let empty=ttt.map((v,i)=>v? -1:i).filter(i=>i>=0),difficulty=document.getElementById("tttDifficulty").value;if(difficulty==="easy")return empty[Math.floor(Math.random()*empty.length)];for(let mark of ["O","X"])for(let i of empty){let a=ttt.slice();a[i]=mark;if(tttWinner(a)==="O"||tttWinner(a)==="X")return i;}if(difficulty==="hard"){let best=-Infinity,choice=empty[0];for(let i of empty){let a=ttt.slice();a[i]="O";let score=minimax(a,false);if(score>best){best=score;choice=i;}}return choice;}if(ttt[4]==="")return 4;let corners=[0,2,6,8].filter(i=>!ttt[i]);return corners.length?corners[Math.floor(Math.random()*corners.length)]:empty[0];}
+function minimax(a,isMax){let w=tttWinner(a);if(w==="O")return 10;if(w==="X")return -10;if(w==="draw")return 0;let vals=[];a.forEach((v,i)=>{if(!v){let b=a.slice();b[i]=isMax?"O":"X";vals.push(minimax(b,!isMax));}});return isMax?Math.max(...vals):Math.min(...vals);}
+function finishTTT(w){tttDone=true;renderTTT();if(w==="X"){tttWins++;document.getElementById("tttStatus").textContent="🎉 Você venceu!";celebrate();showGeneralPopup("🏆 Vitória!","Você ganhou do computador!");}else if(w==="O"){tttLosses++;document.getElementById("tttStatus").textContent="O computador venceu!";showGeneralPopup("Fim de jogo","O computador venceu desta vez.");}else{tttDraws++;document.getElementById("tttStatus").textContent="Deu velha!";showGeneralPopup("🤝 Empate!","Ninguém venceu.");}renderTTT();}
+
+/* PINBALL */
+const pic=document.getElementById("pinCanvas"),pctx=pic.getContext("2d");let pinBall=null,pinScore=0,pinLives=3,pinLeft=false,pinRight=false,pinReady=true,pinBumpers=[{x:95,y:190,r:23},{x:260,y:190,r:23},{x:180,y:285,r:28}];
+function startPin(){cancelAnimationFrame(pinFrame);pinScore=0;pinLives=3;pinReady=true;pinBall={x:320,y:510,vx:0,vy:0};pinLeft=false;pinRight=false;updatePinStats();drawPin();pinLoop();}
+function updatePinStats(){document.getElementById("pinScore").textContent=pinScore;document.getElementById("pinLives").textContent=pinLives;let best=+(localStorage.getItem("pinBest")||0);document.getElementById("pinBest").textContent=best;}
+function launchPin(){if(!pinReady||pinLives<=0)return;pinReady=false;pinBall={x:320,y:510,vx:-4,vy:-9};}
+function drawPin(){pctx.fillStyle="#080d19";pctx.fillRect(0,0,360,600);pctx.strokeStyle="#8190b2";pctx.lineWidth=5;pctx.strokeRect(8,8,344,584);pinBumpers.forEach(b=>{pctx.beginPath();pctx.arc(b.x,b.y,b.r,0,Math.PI*2);pctx.fillStyle="#7b61ff";pctx.fill();pctx.strokeStyle="#d6ccff";pctx.lineWidth=3;pctx.stroke();});pctx.fillStyle="#e65c91";pctx.beginPath();pctx.moveTo(90,500);pctx.lineTo(160,470);pctx.lineTo(165,485);pctx.lineTo(110,520);pctx.closePath();pctx.fill();pctx.beginPath();pctx.moveTo(270,500);pctx.lineTo(200,470);pctx.lineTo(195,485);pctx.lineTo(250,520);pctx.closePath();pctx.fill();if(pinBall){pctx.beginPath();pctx.arc(pinBall.x,pinBall.y,8,0,Math.PI*2);pctx.fillStyle="#fff";pctx.fill();}}
+function pinLoop(){if(currentGame!=="pinball")return;if(!pinReady&&pinBall){pinBall.vy+=.19;pinBall.x+=pinBall.vx;pinBall.y+=pinBall.vy;if(pinBall.x<18||pinBall.x>342){pinBall.vx*=-.85;pinBall.x=Math.max(18,Math.min(342,pinBall.x));}if(pinBall.y<18){pinBall.vy=Math.abs(pinBall.vy);}pinBumpers.forEach(b=>{let dx=pinBall.x-b.x,dy=pinBall.y-b.y,d=Math.hypot(dx,dy);if(d<b.r+8){let nx=dx/(d||1),ny=dy/(d||1);pinBall.vx=nx*6;pinBall.vy=ny*6;pinBall.x=b.x+nx*(b.r+9);pinBall.y=b.y+ny*(b.r+9);pinScore+=10;}});if(pinBall.y>470&&pinBall.y<545&&((pinLeft&&pinBall.x<180)||(pinRight&&pinBall.x>180))){pinBall.vy=-Math.abs(pinBall.vy)-3;pinBall.vx+=(pinBall.x<180?2:-2);pinScore+=5;}if(pinBall.y>590){pinLives--;pinReady=true;pinBall={x:320,y:510,vx:0,vy:0};if(pinLives<=0){let best=Math.max(pinScore,+(localStorage.getItem("pinBest")||0));localStorage.setItem("pinBest",best);updatePinStats();showGeneralPopup("Fim de jogo!","Pontuação: "+pinScore);} }let best=Math.max(pinScore,+(localStorage.getItem("pinBest")||0));localStorage.setItem("pinBest",best);updatePinStats();}drawPin();pinFrame=requestAnimationFrame(pinLoop);}
+function bindFlip(id,side){let el=document.getElementById(id);el.addEventListener("pointerdown",e=>{e.preventDefault();if(side==="l")pinLeft=true;else pinRight=true;});["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,()=>{if(side==="l")pinLeft=false;else pinRight=false;}));}
+bindFlip("leftFlip","l");bindFlip("rightFlip","r");
+document.addEventListener("keydown",e=>{if(currentGame!=="pinball")return;if(e.code==="Space"){e.preventDefault();launchPin();}if(e.key==="ArrowLeft")pinLeft=true;if(e.key==="ArrowRight")pinRight=true;});document.addEventListener("keyup",e=>{if(e.key==="ArrowLeft")pinLeft=false;if(e.key==="ArrowRight")pinRight=false;});
+
+/* TOWER BUILDER */
+const tc=document.getElementById("towerCanvas"),tx=tc.getContext("2d");let towerBlocks=[],towerMoving=null,towerScore=0,towerSpeed=2.2,towerDir=1,towerOver=false,towerOffset=0,towerWidth=150,towerHeight=24;
+function startTower(){cancelAnimationFrame(towerFrame);towerScore=0;towerSpeed=2.2;towerDir=1;towerOver=false;towerOffset=0;towerWidth=150;towerBlocks=[{x:105,y:465,w:150,h:24}];towerMoving={x:0,y:441,w:150,h:24};document.getElementById("towerScore").textContent=0;document.getElementById("towerBest").textContent=+(localStorage.getItem("towerBest")||0);drawTower();towerLoop();}
+function dropTowerBlock(){if(currentGame!=="tower"||towerOver||!towerMoving)return;let base=towerBlocks[towerBlocks.length-1],left=Math.max(base.x,towerMoving.x),right=Math.min(base.x+base.w,towerMoving.x+towerMoving.w),overlap=right-left;if(overlap<8){towerOver=true;towerMoving=null;let best=Math.max(towerScore,+(localStorage.getItem("towerBest")||0));localStorage.setItem("towerBest",best);document.getElementById("towerBest").textContent=best;showGeneralPopup("🏗️ Torre caiu!","Você construiu "+towerScore+" andares. Tente bater seu recorde!");return;}let perfect=Math.abs(overlap-base.w)<5;let newW=perfect?base.w:overlap,newX=perfect?base.x:left;towerScore++;towerBlocks.push({x:newX,y:base.y-towerHeight,w:newW,h:towerHeight});towerWidth=newW;towerSpeed=Math.min(7,towerSpeed+.16);towerDir=1;towerMoving={x:towerDir>0?-newW:360,y:base.y-2*towerHeight,w:newW,h:towerHeight};document.getElementById("towerScore").textContent=towerScore;if(perfect){towerScore+=1;document.getElementById("towerScore").textContent=towerScore;}if(towerBlocks.length>12)towerOffset+=towerHeight;drawTower();}
+function towerLoop(){if(currentGame!=="tower")return;if(towerMoving&&!towerOver){towerMoving.x+=towerSpeed*towerDir;if(towerMoving.x+towerMoving.w>360){towerDir=-1;towerMoving.x=360-towerMoving.w;}if(towerMoving.x<0){towerDir=1;towerMoving.x=0;}}drawTower();towerFrame=requestAnimationFrame(towerLoop);}
+function drawTower(){tx.fillStyle="#080d19";tx.fillRect(0,0,360,520);tx.fillStyle="#14223a";tx.fillRect(0,490,360,30);let lift=Math.max(0,towerBlocks.length* towerHeight-12*towerHeight);towerBlocks.forEach((b,i)=>{let y=b.y+lift;tx.fillStyle=["#6c5ce7","#16a085","#e17055","#0984e3","#d3547b"][i%5];tx.fillRect(b.x,y,b.w,b.h-2);tx.strokeStyle="#ffffff55";tx.strokeRect(b.x,y,b.w,b.h-2);});if(towerMoving){tx.fillStyle="#ffca3a";tx.fillRect(towerMoving.x,towerMoving.y+lift,towerMoving.w,towerMoving.h-2);}tx.fillStyle="#dce5ff";tx.font="14px Arial";tx.textAlign="center";tx.fillText(towerOver?"FIM DE JOGO":"TOQUE PARA SOLTAR",180,28);}
+tc.addEventListener("pointerdown",e=>{if(currentGame==="tower")dropTowerBlock();});
+
+/* GENIUS */
+let geniusSequence=[],geniusPosition=0,geniusPlaying=false,geniusAccepting=false,geniusLevel=0;
+function resetGeniusView(){clearTimeout(geniusTimeout);geniusSequence=[];geniusPosition=0;geniusPlaying=false;geniusAccepting=false;geniusLevel=0;document.getElementById("geniusLevel").textContent="0";document.getElementById("geniusBest").textContent=+(localStorage.getItem("geniusBest")||0);document.getElementById("geniusStatus").textContent="Toque em começar!";document.querySelectorAll(".genius-pad").forEach(p=>p.classList.remove("lit"));}
+function startGenius(){clearTimeout(geniusTimeout);geniusSequence=[];geniusPosition=0;geniusPlaying=false;geniusAccepting=false;geniusLevel=0;document.getElementById("geniusLevel").textContent="0";document.getElementById("geniusStatus").textContent="Observe a sequência...";geniusNext();}
+function geniusNext(){geniusSequence.push(Math.floor(Math.random()*4));geniusLevel=geniusSequence.length;document.getElementById("geniusLevel").textContent=geniusLevel;geniusPosition=0;geniusPlaying=true;geniusAccepting=false;let i=0;function flash(){if(currentGame!=="genius")return;if(i>=geniusSequence.length){geniusPlaying=false;geniusAccepting=true;document.getElementById("geniusStatus").textContent="Sua vez! Repita a sequência.";return;}geniusLight(geniusSequence[i]);i++;geniusTimeout=setTimeout(flash,650);}geniusTimeout=setTimeout(flash,450);}
+function geniusLight(n){let p=document.querySelector('.genius-pad[data-pad="'+n+'"]');if(!p)return;p.classList.add("lit");setTimeout(()=>p.classList.remove("lit"),280);}
+function geniusInput(n){if(!geniusAccepting||geniusPlaying)return;geniusLight(n);if(n!==geniusSequence[geniusPosition]){geniusAccepting=false;let best=+(localStorage.getItem("geniusBest")||0);if(geniusLevel-1>best){best=geniusLevel-1;localStorage.setItem("geniusBest",best);}document.getElementById("geniusBest").textContent=best;document.getElementById("geniusStatus").textContent="Errou! Você chegou ao nível "+(geniusLevel-1)+". Toque em começar para tentar novamente.";showGeneralPopup("🧠 Fim da sequência!","Você completou "+(geniusLevel-1)+" níveis.");return;}geniusPosition++;if(geniusPosition>=geniusSequence.length){geniusAccepting=false;document.getElementById("geniusStatus").textContent="Muito bem! Próxima sequência...";geniusTimeout=setTimeout(geniusNext,750);}}
+/* NUMBER MERGE - estilo 2048 */
+let mergeGrid=[],mergeScore=0,mergeUndo=null;
+function startMerge(){mergeGrid=Array(16).fill(0);mergeScore=0;mergeUndo=null;mergeAddTile();mergeAddTile();renderMerge();document.getElementById("mergeBest").textContent=+(localStorage.getItem("mergeBest")||0);}
+function mergeAddTile(){let empty=mergeGrid.map((v,i)=>v?-1:i).filter(i=>i>=0);if(!empty.length)return;let i=empty[Math.floor(Math.random()*empty.length)];mergeGrid[i]=Math.random()<.9?2:4;}
+function renderMerge(){let b=document.getElementById("mergeBoard");b.innerHTML="";mergeGrid.forEach(v=>{let c=document.createElement("div");c.className="merge-cell";c.dataset.v=v||"";c.textContent=v||"";b.appendChild(c);});document.getElementById("mergeScore").textContent=mergeScore;document.getElementById("mergeBest").textContent=+(localStorage.getItem("mergeBest")||0);}
+function mergeMove(dir){if(currentGame!=="merge")return;let next=mergeGrid.slice(),before=mergeGrid.slice(),scoreBefore=mergeScore;for(let line=0;line<4;line++){let ids=[];for(let k=0;k<4;k++){let r,c;if(dir==="left"||dir==="right"){r=line;c=dir==="left"?k:3-k;}else{r=dir==="up"?k:3-k;c=line;}ids.push(r*4+c);}let vals=ids.map(i=>mergeGrid[i]).filter(Boolean),out=[];for(let j=0;j<vals.length;j++){if(vals[j]===vals[j+1]){let v=vals[j]*2;out.push(v);mergeScore+=v;j++;}else out.push(vals[j]);}while(out.length<4)out.push(0);ids.forEach((id,k)=>next[id]=out[k]);}if(next.every((v,i)=>v===mergeGrid[i])){mergeScore=scoreBefore;return;}mergeUndo={grid:before,score:scoreBefore};mergeGrid=next;mergeAddTile();let best=+(localStorage.getItem("mergeBest")||0);if(mergeScore>best)localStorage.setItem("mergeBest",mergeScore);renderMerge();if(mergeGrid.includes(2048))showGeneralPopup("🏆 Você chegou ao 2048!","Parabéns! Você pode continuar jogando.");else if(!mergeCanMove())showGeneralPopup("Fim de jogo!","Não há mais movimentos. Pontuação: "+mergeScore);}
+function mergeCanMove(){if(mergeGrid.includes(0))return true;for(let r=0;r<4;r++)for(let c=0;c<4;c++){let i=r*4+c;if(c<3&&mergeGrid[i]===mergeGrid[i+1])return true;if(r<3&&mergeGrid[i]===mergeGrid[i+4])return true;}return false;}
+function undoMerge(){if(!mergeUndo)return;mergeGrid=mergeUndo.grid;mergeScore=mergeUndo.score;mergeUndo=null;renderMerge();}
+document.addEventListener("keydown",e=>{if(currentGame!=="merge")return;let d={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[e.key];if(d){e.preventDefault();mergeMove(d);}});
+let mergeTouch=null;document.getElementById("mergeBoard").addEventListener("pointerdown",e=>{mergeTouch={x:e.clientX,y:e.clientY};});document.getElementById("mergeBoard").addEventListener("pointerup",e=>{if(!mergeTouch)return;let dx=e.clientX-mergeTouch.x,dy=e.clientY-mergeTouch.y;mergeTouch=null;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;mergeMove(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));});
+
+
+/* Compatibilidade: disponibiliza as funções chamadas pelos botões HTML */
+
+/* FLAPPY BIRD - PRETO E BRANCO */
+const flc=document.getElementById("flappyCanvas"),flx=flc.getContext("2d");
+let flBird={x:82,y:220,vy:0},flPipes=[],flScore=0,flOver=false,flTick=0,flGap=142,flSpeed=2.5,flGravity=.34,flLift=-6.2;
+function startFlappy(){
+  cancelAnimationFrame(flappyFrame);
+  const d=document.getElementById("flappyDifficulty").value;
+  flGap=d==="easy"?170:d==="hard"?118:142;
+  flSpeed=d==="easy"?2.1:d==="hard"?3.5:2.7;
+  flGravity=d==="easy"?.30:d==="hard"?.40:.34;
+  flLift=d==="easy"?-5.8:d==="hard"?-6.8:-6.2;
+  flBird={x:82,y:220,vy:0};flPipes=[];flScore=0;flOver=false;flTick=0;
+  document.getElementById("flappyScore").textContent="0";
+  document.getElementById("flappyBest").textContent=+(localStorage.getItem("flappyBest")||0);
+  drawFlappy();flappyLoop();
+}
+function flappyJump(){if(currentGame!=="flappy")return;if(flOver){startFlappy();return;}flBird.vy=flLift;}
+function drawFlappy(){
+  flx.fillStyle="#050505";flx.fillRect(0,0,340,460);
+  flx.strokeStyle="#444";flx.lineWidth=2;flx.beginPath();flx.moveTo(0,425);flx.lineTo(340,425);flx.stroke();
+  flx.fillStyle="#eee";flPipes.forEach(p=>{flx.fillRect(p.x,0,48,p.top);flx.fillRect(p.x,p.top+flGap,48,425-(p.top+flGap));flx.strokeStyle="#888";flx.strokeRect(p.x,0,48,p.top);flx.strokeRect(p.x,p.top+flGap,48,425-(p.top+flGap));});
+  flx.fillStyle="#fff";flx.beginPath();flx.arc(flBird.x,flBird.y,12,0,Math.PI*2);flx.fill();
+  flx.fillStyle="#111";flx.beginPath();flx.arc(flBird.x+4,flBird.y-3,2,0,Math.PI*2);flx.fill();
+  if(flOver){flx.fillStyle="#fff";flx.textAlign="center";flx.font="bold 25px Arial";flx.fillText("FIM DE JOGO",170,205);flx.font="15px Arial";flx.fillText("Toque em reiniciar",170,235);}
+}
+function flappyLoop(){
+  if(currentGame!=="flappy")return;
+  if(!flOver){
+    flTick++;flBird.vy+=flGravity;flBird.y+=flBird.vy;
+    if(flTick%95===1)flPipes.push({x:350,top:45+Math.random()*(425-flGap-90),passed:false});
+    flPipes.forEach(p=>{p.x-=flSpeed;if(!p.passed&&p.x+48<flBird.x){p.passed=true;flScore++;document.getElementById("flappyScore").textContent=flScore;}});
+    flPipes=flPipes.filter(p=>p.x>-55);
+    if(flBird.y-12<0||flBird.y+12>425||flPipes.some(p=>flBird.x+10>p.x&&flBird.x-10<p.x+48&&(flBird.y-10<p.top||flBird.y+10>p.top+flGap))){
+      flOver=true;let best=Math.max(flScore,+(localStorage.getItem("flappyBest")||0));localStorage.setItem("flappyBest",best);document.getElementById("flappyBest").textContent=best;showGeneralPopup("🐤 Fim de jogo!","Você conseguiu "+flScore+" ponto(s).");
+    }
+  }
+  drawFlappy();flappyFrame=requestAnimationFrame(flappyLoop);
+}
+flc.addEventListener("pointerdown",e=>{e.preventDefault();flappyJump();});
+
+/* SPACE SHOOTER - PRETO E BRANCO */
+const shc=document.getElementById("shooterCanvas"),shx=shc.getContext("2d");
+let shPlayerX=170,shBullets=[],shEnemies=[],shScore=0,shLives=3,shOver=false,shTick=0,shLeft=false,shRight=false,shKeys={};
+function startShooter(){
+  cancelAnimationFrame(shooterFrame);
+  shPlayerX=170;shBullets=[];shEnemies=[];shScore=0;shLives=3;shOver=false;shTick=0;shLeft=false;shRight=false;
+  document.getElementById("shooterScore").textContent="0";document.getElementById("shooterLives").textContent="3";
+  document.getElementById("shooterBest").textContent=+(localStorage.getItem("shooterBest")||0);
+  drawShooter();shooterLoop();
+}
+function shooterShoot(){if(currentGame==="shooter"&&!shOver)shBullets.push({x:shPlayerX,y:442});}
+function drawShooter(){
+  shx.fillStyle="#050505";shx.fillRect(0,0,340,500);
+  shx.fillStyle="#aaa";for(let i=0;i<32;i++){let x=(i*71)%340,y=(i*113+shTick*1.2)%490;shx.fillRect(x,y,2,2);}
+  shx.fillStyle="#fff";shx.beginPath();shx.moveTo(shPlayerX,438);shx.lineTo(shPlayerX-15,470);shx.lineTo(shPlayerX+15,470);shx.closePath();shx.fill();
+  shx.fillStyle="#ddd";shBullets.forEach(b=>shx.fillRect(b.x-2,b.y,4,12));
+  shx.strokeStyle="#fff";shx.lineWidth=2;shEnemies.forEach(e=>{shx.beginPath();shx.moveTo(e.x,e.y-12);shx.lineTo(e.x+13,e.y);shx.lineTo(e.x,e.y+12);shx.lineTo(e.x-13,e.y);shx.closePath();shx.stroke();});
+  if(shOver){shx.fillStyle="#fff";shx.textAlign="center";shx.font="bold 25px Arial";shx.fillText("FIM DE JOGO",170,235);}
+}
+function shooterLoop(){
+  if(currentGame!=="shooter")return;
+  if(!shOver){
+    shTick++;const d=document.getElementById("shooterDifficulty").value;
+    const speed=d==="easy"?1.4:d==="hard"?2.8:2;
+    const spawn=d==="easy"?65:d==="hard"?30:45;
+    if(shLeft||shKeys.ArrowLeft)shPlayerX-=4.5;if(shRight||shKeys.ArrowRight)shPlayerX+=4.5;
+    shPlayerX=Math.max(16,Math.min(324,shPlayerX));
+    if(shTick%12===0)shBullets.push({x:shPlayerX,y:438});
+    if(shTick%spawn===0)shEnemies.push({x:20+Math.random()*300,y:-15,speed:speed+Math.random()*.8});
+    shBullets.forEach(b=>b.y-=7);shEnemies.forEach(e=>e.y+=e.speed);
+    for(let i=shEnemies.length-1;i>=0;i--){let e=shEnemies[i],hit=false;
+      for(let j=shBullets.length-1;j>=0;j--){let b=shBullets[j];if(Math.abs(b.x-e.x)<15&&Math.abs(b.y-e.y)<17){shBullets.splice(j,1);hit=true;shScore+=10;document.getElementById("shooterScore").textContent=shScore;break;}}
+      if(hit){shEnemies.splice(i,1);continue;}
+      if(e.y>455|| (e.y>420&&Math.abs(e.x-shPlayerX)<22)){shEnemies.splice(i,1);shLives--;document.getElementById("shooterLives").textContent=shLives;if(shLives<=0){shOver=true;let best=Math.max(shScore,+(localStorage.getItem("shooterBest")||0));localStorage.setItem("shooterBest",best);document.getElementById("shooterBest").textContent=best;showGeneralPopup("🚀 Fim de jogo!","Você fez "+shScore+" pontos.");}}
+    }
+    shBullets=shBullets.filter(b=>b.y>-15);
+  }
+  drawShooter();shooterFrame=requestAnimationFrame(shooterLoop);
+}
+function bindShooterButton(id,side){const el=document.getElementById(id);const on=()=>{if(side==="left")shLeft=true;else shRight=true;};const off=()=>{shLeft=false;shRight=false;};el.addEventListener("pointerdown",e=>{e.preventDefault();on();});["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,off));}
+bindShooterButton("shooterLeft","left");bindShooterButton("shooterRight","right");
+shc.addEventListener("pointerdown",e=>{if(currentGame!=="shooter"||shOver)return;const r=shc.getBoundingClientRect();shPlayerX=Math.max(16,Math.min(324,(e.clientX-r.left)/r.width*340));});
+document.addEventListener("keydown",e=>{if(currentGame!=="shooter")return;if(["ArrowLeft","ArrowRight","Space"].includes(e.code)){e.preventDefault();}if(e.key==="ArrowLeft")shLeft=true;if(e.key==="ArrowRight")shRight=true;if(e.code==="Space")shooterShoot();});
+document.addEventListener("keyup",e=>{if(e.key==="ArrowLeft")shLeft=false;if(e.key==="ArrowRight")shRight=false;});
+
+
+window.__arcadeHandlers = {
+  openGame,
+  goHome,
+  startFlappy,
+  flappyJump,
+  startShooter,
+  shooterShoot,
+  startSnake,
+  snakeDir,
+  startPong,
+  pongMove,
+  changeMineDifficulty,
+  setMineMode,
+  startMine,
+  startTTT,
+  startPin,
+  launchPin,
+  startTower,
+  dropTowerBlock,
+  startGenius,
+  geniusInput,
+  startMerge,
+  undoMerge,
+  closeGeneralPopup,
+  restartCurrent
+};
+window.openGame = window.__arcadeHandlers.openGame;
+window.startFlappy = window.__arcadeHandlers.startFlappy;
+window.flappyJump = window.__arcadeHandlers.flappyJump;
+window.startShooter = window.__arcadeHandlers.startShooter;
+window.shooterShoot = window.__arcadeHandlers.shooterShoot;
+window.goHome = window.__arcadeHandlers.goHome;
+window.startSnake = window.__arcadeHandlers.startSnake;
+window.snakeDir = window.__arcadeHandlers.snakeDir;
+window.startPong = window.__arcadeHandlers.startPong;
+window.pongMove = window.__arcadeHandlers.pongMove;
+window.changeMineDifficulty = window.__arcadeHandlers.changeMineDifficulty;
+window.setMineMode = window.__arcadeHandlers.setMineMode;
+window.startMine = window.__arcadeHandlers.startMine;
+window.startTTT = window.__arcadeHandlers.startTTT;
+window.startPin = window.__arcadeHandlers.startPin;
+window.launchPin = window.__arcadeHandlers.launchPin;
+window.startTower = window.__arcadeHandlers.startTower;
+window.dropTowerBlock = window.__arcadeHandlers.dropTowerBlock;
+window.startGenius = window.__arcadeHandlers.startGenius;
+window.geniusInput = window.__arcadeHandlers.geniusInput;
+window.startMerge = window.__arcadeHandlers.startMerge;
+window.undoMerge = window.__arcadeHandlers.undoMerge;
+window.closeGeneralPopup = window.__arcadeHandlers.closeGeneralPopup;
+window.restartCurrent = window.__arcadeHandlers.restartCurrent;
+</script></body></html>
